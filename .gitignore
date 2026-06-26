@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.*
+
+# Project
+cache/
+briefs/
+.superset/
+.superpowers/
+.playwright-cli/
+.claude/settings.local.json
