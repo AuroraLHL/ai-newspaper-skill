@@ -32,6 +32,16 @@ RSS_URL = "https://news.smol.ai/rss.xml"
 CONTENT_NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
 
 
+def _clean_xml_text(xml_text: str) -> str:
+    """Clean feed text so ElementTree can parse common RSS malformations."""
+    xml_text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", xml_text)
+    return re.sub(
+        r"&(?!#\d+;|#x[0-9a-fA-F]+;|[A-Za-z][A-Za-z0-9]+;)",
+        "&amp;",
+        xml_text,
+    )
+
+
 def _html_to_text(html: str) -> str:
     """Convert HTML to plain text, removing hyperlinks entirely.
 
@@ -114,7 +124,7 @@ def _extract_recap_items(
 
 def parse_rss(xml_text: str) -> list[dict]:
     """Parse smol.ai RSS XML into the common source schema."""
-    root = ET.fromstring(xml_text)
+    root = ET.fromstring(_clean_xml_text(xml_text))
     results = []
 
     for item in root.findall(".//item"):

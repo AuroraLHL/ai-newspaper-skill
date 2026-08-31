@@ -29,7 +29,10 @@ node_modules/
 # Project
 cache/
 briefs/
+docs/superpowers/
+topic-of-interest.md
 .superset/
 .superpowers/
 .playwright-cli/
+.claude/settings.json
 .claude/settings.local.json

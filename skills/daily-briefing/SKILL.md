@@ -24,6 +24,9 @@ Always include these topics:
 Also read `topic-of-interest.md` from the project root when present, and use it
 to up-rank and flag matching items (mark them with a `.hot` topic chip and a ★
 in the title).
+Topic-of-interest items are additive: keep a balanced report across the default
+topics above, and do not let user topics replace LLM RL, Agent, or Foundation
+Model coverage.
 
 ## Workflow
 
@@ -69,7 +72,7 @@ shown by default. Do not add external libraries.
 Save the generated HTML to `briefs/YYYY-MM-DD-weekly-brief.html`. Present the
 file path and a brief summary (top news + top paper) to the user.
 
-A full worked example lives at `briefs/2026-06-26-weekly-brief.html` — read it
+A full worked example lives at `examples/2026-06-26-weekly-brief.html` — read it
 when you need a concrete reference for tone and card density.
 
 ---
@@ -187,8 +190,8 @@ placeholders and repeat the `.card` block per selected item.
   </div>
 
   <div class="tabs" role="tablist">
-    <button class="tab-btn" data-tab="news"   data-active="true"  onclick="switchTab('news')">🔥 热门新闻<span class="count">{{N_NEWS}}</span></button>
-    <button class="tab-btn" data-tab="papers" data-active="false" onclick="switchTab('papers')">📄 热门 Paper · Blog<span class="count">{{N_PAPERS}}</span></button>
+    <button class="tab-btn" data-tab="news"   data-active="true">🔥 热门新闻<span class="count">{{N_NEWS}}</span></button>
+    <button class="tab-btn" data-tab="papers" data-active="false">📄 热门 Paper · Blog<span class="count">{{N_PAPERS}}</span></button>
   </div>
 
   <!-- ========== 热门新闻 ========== -->
@@ -252,6 +255,11 @@ placeholders and repeat the `.card` block per selected item.
       p.setAttribute('data-active', p.getAttribute('data-panel') === name ? 'true' : 'false');
     });
   }
+  document.querySelectorAll('.tab-btn').forEach(function(button){
+    button.addEventListener('click', function(){
+      switchTab(button.getAttribute('data-tab'));
+    });
+  });
 </script>
 </body>
 </html>

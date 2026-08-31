@@ -134,6 +134,34 @@ def test_parse_rss_empty_input():
     assert result == []
 
 
+def test_parse_rss_recovers_unescaped_ampersands():
+    """Malformed feed text should not fail on bare ampersands in content."""
+    from scripts.sources.smol_news import parse_rss
+
+    xml = load_fixture("smol_news_rss.xml").replace(
+        "MiniMax M2.7 launch",
+        "MiniMax M2.7 launch & agent update",
+        1,
+    )
+    result = parse_rss(xml)
+    titles = [i["title"] for i in result]
+    assert any("MiniMax M2.7 launch & agent update" in title for title in titles)
+
+
+def test_parse_rss_recovers_invalid_control_characters():
+    """Malformed feed text should not fail on XML-invalid control chars."""
+    from scripts.sources.smol_news import parse_rss
+
+    xml = load_fixture("smol_news_rss.xml").replace(
+        "MiniMax M2.7 launch",
+        "MiniMax M2.7 launch \x19",
+        1,
+    )
+    result = parse_rss(xml)
+    titles = [i["title"] for i in result]
+    assert any("MiniMax M2.7 launch" in title for title in titles)
+
+
 @patch("scripts.sources.smol_news.requests.get")
 def test_fetch_news_calls_rss(mock_get):
     """fetch_news should fetch the RSS feed URL."""
