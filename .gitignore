@@ -1,38 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
-.pytest_cache/
-
-# Virtual environments
-.venv/
-venv/
-
-# OS
-.DS_Store
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# Node
 node_modules/
-
-# Environment
+.next/
+out/
+.pglite/
 .env
-.env.*
-
-# Project
-cache/
-briefs/
-docs/superpowers/
-topic-of-interest.md
-.superset/
-.superpowers/
-.playwright-cli/
-.claude/settings.json
-.claude/settings.local.json
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
